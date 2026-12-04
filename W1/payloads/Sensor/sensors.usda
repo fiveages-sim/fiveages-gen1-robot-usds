@@ -3,9 +3,41 @@
     defaultPrim = "W1"
     metersPerUnit = 1
     upAxis = "Z"
+    doc = """头部相机：Orbbec Gemini 435Le（双目 + LDM，基线 95 mm）。
+
+相机本身就叫 head_camera —— 与 URDF 的 head_camera 帧同名，ROS 侧发布的
+image frame_id 直接用这个 prim 名。
+
+位姿与 URDF 一致：head_link2 下 xyz=(0.09595, 0, 0.1018)，
+rpy=(-PI/2-0.2538, 0, -PI/2)（由 head2.glb 的 camera 网格拟合，前视下倾 14.55°），
+再叠加 USD 相机的 -Z 前视约定（绕本地 X 转 180°），
+合成四元数 (w,x,y,z) = (0.559259339, 0.432699656, -0.432699656, -0.559259339)。
+
+参数用 depth 流：1280x800，HFOV 90°、VFOV 65°（±3°），
+focalLength=10 mm、horizontalAperture=20 mm、verticalAperture=12.7414 mm；
+深度范围 0.31–20 m，clippingRange (0.31, 100)。
+
+435Le 的整机网格资产不在 robots/sensors/orbbec/ 里（现有 305/336/336L/335Le/335Lg），
+这里只挂相机本体；补资产后可在此加 payload 挂外壳。
+"""
 )
 
 def Xform "W1"
 {
+    over "head_link2"
+    {
+        def Camera "head_camera"
+        {
+            float2 clippingRange = (0.31, 100)
+            float focalLength = 10
+            float focusDistance = 400
+            float fStop = 0
+            float horizontalAperture = 20
+            float verticalAperture = 12.7414
+            quatd xformOp:orient = (0.559259339, 0.432699656, -0.432699656, -0.559259339)
+            double3 xformOp:translate = (0.09595, 0, 0.1018)
+            double3 xformOp:scale = (1, 1, 1)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+    }
 }
-

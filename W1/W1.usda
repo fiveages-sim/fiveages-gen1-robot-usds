@@ -47,7 +47,9 @@ def Xform "W1" (
         string Robot = "none"
         string Sensor = "none"
     }
-    prepend variantSets = ["Physics", "Chassis", "Arm_Left", "Arm_Right", "ROS"]
+    # variant 生效顺序与列表相反：ROS 排在 Chassis 之前，fiveages 时才能压到底盘
+    # 适配层里写死的 ROS="none"（ROS=none 场景仍由 payload 自身决定）。
+    prepend variantSets = ["Physics", "ROS", "Chassis", "Arm_Left", "Arm_Right"]
     append variantSets = ["Robot", "Sensor"]
 )
 {
@@ -148,6 +150,11 @@ def Xform "W1" (
         }
         "none" (
             prepend payload = @./payloads/ROS/none.usda@
+        ) {
+
+        }
+        "fiveages" (
+            prepend payload = @./payloads/ROS/fiveages.usda@
         ) {
 
         }
