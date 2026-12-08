@@ -30,6 +30,191 @@ def Xform "W1"
                 quatf physics:localRot0 = (1, 0, 0, 0)
                 quatf physics:localRot1 = (1, 0, 0, 0)
             }
+
+            over "collisions"
+            {
+                over "mesh_0" (
+                    active = false
+                )
+                {
+                }
+
+                over "mesh_1" (
+                    active = false
+                )
+                {
+                }
+
+                over "mesh_2" (
+                    active = false
+                )
+                {
+                }
+
+                over "mesh_3" (
+                    active = false
+                )
+                {
+                }
+
+                over "mesh_4"
+                {
+                    double3 xformOp:scale = (0.66, 0.55, 0.16)
+                    double3 xformOp:translate = (0, 0, 0.185)
+                }
+            }
+
+            def Xform "caster_fl_link" (
+                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+            )
+            {
+                point3f physics:centerOfMass = (0, 0, 0)
+                float3 physics:diagonalInertia = (0.00003167885, 0.000038102142, 0.00004747901)
+                float physics:mass = 0.088835
+                quatf xformOp:orient = (-0.7071068, 0, 0, 0.7071068)
+                double3 xformOp:translate = (0.2206, 0.1873, 0.08496)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+            }
+
+            def Xform "caster_wheel_fl_link" (
+                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+            )
+            {
+                point3f physics:centerOfMass = (0, 0, 0)
+                float3 physics:diagonalInertia = (0.00011169, 0.000060837025, 0.00006084098)
+                float physics:mass = 0.12664
+                quatf xformOp:orient = (-0.7071068, 0, 0, 0.7071068)
+                double3 xformOp:translate = (0.1986, 0.1873, 0.039799999999999995)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+                def "collisions"
+                {
+                    def "mesh_0"
+                    {
+                        def Sphere "sphere" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI"]
+                        )
+                        {
+                            uniform token purpose = "guide"
+                            double radius = 0.0365
+                        }
+                    }
+                }
+            }
+
+            def Xform "caster_fr_link" (
+                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+            )
+            {
+                point3f physics:centerOfMass = (0, 0, 0)
+                float3 physics:diagonalInertia = (0.00003167885, 0.000038102142, 0.00004747901)
+                float physics:mass = 0.088835
+                quatf xformOp:orient = (-0.7071068, 0, 0, 0.7071068)
+                double3 xformOp:translate = (0.2206, -0.1873, 0.08496)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+            }
+
+            def Xform "caster_wheel_fr_link" (
+                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+            )
+            {
+                point3f physics:centerOfMass = (0, 0, 0)
+                float3 physics:diagonalInertia = (0.00011169, 0.000060837025, 0.00006084098)
+                float physics:mass = 0.12664
+                quatf xformOp:orient = (-0.7071068, 0, 0, 0.7071068)
+                double3 xformOp:translate = (0.1986, -0.1873, 0.039799999999999995)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+                def "collisions"
+                {
+                    def "mesh_0"
+                    {
+                        def Sphere "sphere" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI"]
+                        )
+                        {
+                            uniform token purpose = "guide"
+                            double radius = 0.0365
+                        }
+                    }
+                }
+            }
+
+            def Xform "caster_rl_link" (
+                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+            )
+            {
+                point3f physics:centerOfMass = (0, 0, 0)
+                float3 physics:diagonalInertia = (0.00003167885, 0.000038102142, 0.00004747901)
+                float physics:mass = 0.088835
+                quatf xformOp:orient = (-0.7071068, 0, 0, 0.7071068)
+                double3 xformOp:translate = (-0.2023, 0.1873, 0.08496)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+            }
+
+            def Xform "caster_wheel_rl_link" (
+                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+            )
+            {
+                point3f physics:centerOfMass = (0, 0, 0)
+                float3 physics:diagonalInertia = (0.00011169, 0.000060837025, 0.00006084098)
+                float physics:mass = 0.12664
+                quatf xformOp:orient = (-0.7071068, 0, 0, 0.7071068)
+                double3 xformOp:translate = (-0.2243, 0.1873, 0.039799999999999995)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+                def "collisions"
+                {
+                    def "mesh_0"
+                    {
+                        def Sphere "sphere" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI"]
+                        )
+                        {
+                            uniform token purpose = "guide"
+                            double radius = 0.0365
+                        }
+                    }
+                }
+            }
+
+            def Xform "caster_rr_link" (
+                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+            )
+            {
+                point3f physics:centerOfMass = (0, 0, 0)
+                float3 physics:diagonalInertia = (0.00003167885, 0.000038102142, 0.00004747901)
+                float physics:mass = 0.088835
+                quatf xformOp:orient = (-0.7071068, 0, 0, 0.7071068)
+                double3 xformOp:translate = (-0.2023, -0.1873, 0.08496)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+            }
+
+            def Xform "caster_wheel_rr_link" (
+                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+            )
+            {
+                point3f physics:centerOfMass = (0, 0, 0)
+                float3 physics:diagonalInertia = (0.00011169, 0.000060837025, 0.00006084098)
+                float physics:mass = 0.12664
+                quatf xformOp:orient = (-0.7071068, 0, 0, 0.7071068)
+                double3 xformOp:translate = (-0.2243, -0.1873, 0.039799999999999995)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+                def "collisions"
+                {
+                    def "mesh_0"
+                    {
+                        def Sphere "sphere" (
+                            prepend apiSchemas = ["PhysicsCollisionAPI"]
+                        )
+                        {
+                            uniform token purpose = "guide"
+                            double radius = 0.0365
+                        }
+                    }
+                }
+            }
         }
 
         over "joints"
@@ -45,31 +230,112 @@ def Xform "W1"
                 float state:angular:physics:position = 0
                 float state:angular:physics:velocity = 0
             }
+
+            def PhysicsRevoluteJoint "caster_fl_joint"
+            {
+                uniform token physics:axis = "Z"
+                rel physics:body0 = </W1/Chassis/base_footprint>
+                rel physics:body1 = </W1/Chassis/base_footprint/caster_fl_link>
+                point3f physics:localPos0 = (0.2206, 0.1873, 0.08496)
+                point3f physics:localPos1 = (0, 0, 0)
+                quatf physics:localRot0 = (-0.7071068, 0, 0, 0.7071068)
+                quatf physics:localRot1 = (1, 0, 0, 0)
+            }
+
+            def PhysicsRevoluteJoint "caster_wheel_fl_joint"
+            {
+                uniform token physics:axis = "X"
+                rel physics:body0 = </W1/Chassis/base_footprint/caster_fl_link>
+                rel physics:body1 = </W1/Chassis/base_footprint/caster_wheel_fl_link>
+                point3f physics:localPos0 = (0, -0.022, -0.04516)
+                point3f physics:localPos1 = (0, 0, 0)
+                quatf physics:localRot0 = (1, 0, 0, 0)
+                quatf physics:localRot1 = (1, 0, 0, 0)
+            }
+
+            def PhysicsRevoluteJoint "caster_fr_joint"
+            {
+                uniform token physics:axis = "Z"
+                rel physics:body0 = </W1/Chassis/base_footprint>
+                rel physics:body1 = </W1/Chassis/base_footprint/caster_fr_link>
+                point3f physics:localPos0 = (0.2206, -0.1873, 0.08496)
+                point3f physics:localPos1 = (0, 0, 0)
+                quatf physics:localRot0 = (-0.7071068, 0, 0, 0.7071068)
+                quatf physics:localRot1 = (1, 0, 0, 0)
+            }
+
+            def PhysicsRevoluteJoint "caster_wheel_fr_joint"
+            {
+                uniform token physics:axis = "X"
+                rel physics:body0 = </W1/Chassis/base_footprint/caster_fr_link>
+                rel physics:body1 = </W1/Chassis/base_footprint/caster_wheel_fr_link>
+                point3f physics:localPos0 = (0, -0.022, -0.04516)
+                point3f physics:localPos1 = (0, 0, 0)
+                quatf physics:localRot0 = (1, 0, 0, 0)
+                quatf physics:localRot1 = (1, 0, 0, 0)
+            }
+
+            def PhysicsRevoluteJoint "caster_rl_joint"
+            {
+                uniform token physics:axis = "Z"
+                rel physics:body0 = </W1/Chassis/base_footprint>
+                rel physics:body1 = </W1/Chassis/base_footprint/caster_rl_link>
+                point3f physics:localPos0 = (-0.2023, 0.1873, 0.08496)
+                point3f physics:localPos1 = (0, 0, 0)
+                quatf physics:localRot0 = (-0.7071068, 0, 0, 0.7071068)
+                quatf physics:localRot1 = (1, 0, 0, 0)
+            }
+
+            def PhysicsRevoluteJoint "caster_wheel_rl_joint"
+            {
+                uniform token physics:axis = "X"
+                rel physics:body0 = </W1/Chassis/base_footprint/caster_rl_link>
+                rel physics:body1 = </W1/Chassis/base_footprint/caster_wheel_rl_link>
+                point3f physics:localPos0 = (0, -0.022, -0.04516)
+                point3f physics:localPos1 = (0, 0, 0)
+                quatf physics:localRot0 = (1, 0, 0, 0)
+                quatf physics:localRot1 = (1, 0, 0, 0)
+            }
+
+            def PhysicsRevoluteJoint "caster_rr_joint"
+            {
+                uniform token physics:axis = "Z"
+                rel physics:body0 = </W1/Chassis/base_footprint>
+                rel physics:body1 = </W1/Chassis/base_footprint/caster_rr_link>
+                point3f physics:localPos0 = (-0.2023, -0.1873, 0.08496)
+                point3f physics:localPos1 = (0, 0, 0)
+                quatf physics:localRot0 = (-0.7071068, 0, 0, 0.7071068)
+                quatf physics:localRot1 = (1, 0, 0, 0)
+            }
+
+            def PhysicsRevoluteJoint "caster_wheel_rr_joint"
+            {
+                uniform token physics:axis = "X"
+                rel physics:body0 = </W1/Chassis/base_footprint/caster_rr_link>
+                rel physics:body1 = </W1/Chassis/base_footprint/caster_wheel_rr_link>
+                point3f physics:localPos0 = (0, -0.022, -0.04516)
+                point3f physics:localPos1 = (0, 0, 0)
+                quatf physics:localRot0 = (1, 0, 0, 0)
+                quatf physics:localRot1 = (1, 0, 0, 0)
+            }
         }
 
         over "Graph"
         {
             over "ROS_Odometry"
             {
-                # ROS=fiveages: /clock 重启时 odom 时间戳也要归零。
                 over "ReadSimTime"
                 {
                     custom bool inputs:resetOnStop = 1
                 }
 
-                # world→odom：Play 首帧锁存底盘 base_footprint 的世界位姿；
-                # odom→base_footprint 用 IsaacComputeOdometry 的相对位移。
-                # 这样 spawn 在哪、朝向如何，world→base_footprint 都对；
-                # 否则 world→odom 恒等 + 相对 odom 会丢掉 spawn 位姿。
                 over "TFWorld2Odom"
                 {
-                    # 去掉底盘资产里直连 OnPlaybackTick 的 exec：world→odom 必须由
-                    # Latch 输出驱动，否则同一帧会执行两次。
                     delete uint inputs:execIn.connect = </W1/Chassis/Graph/ROS_Odometry/OnPlaybackTick.outputs:tick>
                     prepend uint inputs:execIn.connect = </W1/Chassis/Graph/ROS_Odometry/LatchWorld2Odom.outputs:execOut>
                     prepend quatd inputs:rotation.connect = </W1/Chassis/Graph/ROS_Odometry/LatchWorld2Odom.outputs:rotation>
-                    prepend vector3d inputs:translation.connect = </W1/Chassis/Graph/ROS_Odometry/LatchWorld2Odom.outputs:translation>
                     custom bool inputs:staticPublisher = 0
+                    prepend vector3d inputs:translation.connect = </W1/Chassis/Graph/ROS_Odometry/LatchWorld2Odom.outputs:translation>
                 }
 
                 def OmniGraphNode "ComputeWorldChassis"
@@ -80,8 +346,6 @@ def Xform "W1"
                         }
                     )
                     prepend uint inputs:execIn.connect = </W1/Chassis/Graph/ROS_Odometry/OnPlaybackTick.outputs:tick>
-                    # 空 parentPrim = 相对 World；rel 必须写出来，否则 fabric 报
-                    # "attribute inputs:parentPrim not found"。
                     custom rel inputs:parentPrim (
                         customData = {
                             dictionary omni = {
@@ -139,20 +403,13 @@ def Xform "W1"
                         }
                     )
                     prepend uint inputs:execIn.connect = </W1/Chassis/Graph/ROS_Odometry/ComputeWorldChassis.outputs:execOut>
-                    custom double3 inputs:translationIn
-                    prepend double3 inputs:translationIn.connect = </W1/Chassis/Graph/ROS_Odometry/ChassisWorldTranslation.outputs:value>
-                    custom double4 inputs:orientationIn
-                    prepend double4 inputs:orientationIn.connect = </W1/Chassis/Graph/ROS_Odometry/ChassisWorldOrientation.outputs:value>
-                    # IsaacComputeOdometry 的相对位移，Play 后接近 0。
-                    custom vector3d inputs:odomTranslation
-                    prepend vector3d inputs:odomTranslation.connect = </W1/Chassis/Graph/ROS_Odometry/ComputeOdometry.outputs:position>
-                    custom double inputs:simTime
-                    prepend double inputs:simTime.connect = </W1/Chassis/Graph/ROS_Odometry/ReadSimTime.outputs:simulationTime>
+                    custom double inputs:footprintZ = 0
                     custom double inputs:frame
                     prepend double inputs:frame.connect = </W1/Chassis/Graph/ROS_Odometry/OnPlaybackTick.outputs:frame>
-                    # base_footprint 已经在地面；CAD 偏移由 RSP 的 base_footprint→base_link 负责。
-                    custom double inputs:footprintZ = 0
-                    custom bool inputs:usePath = 0
+                    custom vector3d inputs:odomTranslation
+                    prepend vector3d inputs:odomTranslation.connect = </W1/Chassis/Graph/ROS_Odometry/ComputeOdometry.outputs:position>
+                    custom double4 inputs:orientationIn
+                    prepend double4 inputs:orientationIn.connect = </W1/Chassis/Graph/ROS_Odometry/ChassisWorldOrientation.outputs:value>
                     custom string inputs:script = """
 def setup(db):
     db.state.latched = False
@@ -213,6 +470,11 @@ def compute(db):
     db.outputs.rotation = (db.state.qx, db.state.qy, db.state.qz, db.state.qw)
     return True
 """
+                    custom double inputs:simTime
+                    prepend double inputs:simTime.connect = </W1/Chassis/Graph/ROS_Odometry/ReadSimTime.outputs:simulationTime>
+                    custom double3 inputs:translationIn
+                    prepend double3 inputs:translationIn.connect = </W1/Chassis/Graph/ROS_Odometry/ChassisWorldTranslation.outputs:value>
+                    custom bool inputs:usePath = 0
                     token node:type = "omni.graph.scriptnode.ScriptNode"
                     int node:typeVersion = 2
                     custom uint outputs:execOut (
@@ -220,20 +482,20 @@ def compute(db):
                             bool isExecution = 1
                         }
                     )
-                    custom vector3d outputs:translation
                     custom quatd outputs:rotation
-                    custom bool state:latched = 0
-                    custom double state:lastSimTime = -1
+                    custom vector3d outputs:translation
                     custom double state:lastFrame = -1
+                    custom double state:lastSimTime = -1
+                    custom bool state:latched = 0
+                    custom bool state:omni_initialized
+                    custom double state:qw = 1
+                    custom double state:qx = 0
+                    custom double state:qy = 0
+                    custom double state:qz = 0
                     custom int state:settle = 0
                     custom double state:tx = 0
                     custom double state:ty = 0
                     custom double state:tz = 0
-                    custom double state:qx = 0
-                    custom double state:qy = 0
-                    custom double state:qz = 0
-                    custom double state:qw = 1
-                    custom bool state:omni_initialized
                 }
             }
 
@@ -241,8 +503,6 @@ def compute(db):
             {
                 over "ArticulationController"
                 {
-                    # 底盘图的默认 target 是 Chassis/base_footprint，不是 articulation
-                    # root，Isaac 会报 "Articulation controller failed"；指向机器人根。
                     custom rel inputs:targetPrim = </W1> (
                         customData = {
                             dictionary omni = {
@@ -263,3 +523,4 @@ def compute(db):
         }
     }
 }
+
